@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-kalam), "Segoe Print", cursive;
+
+  /* Original Wix theme palette + logo lotus colours */
+  --color-cream: #f7f3ee;
+  --color-sand: #eae4db;
+  --color-stone: #d2cdc5;
+  --color-taupe: #a69281;
+  --color-mocha: #735d4d;
+  --color-bark: #423521;
+  --color-espresso: #2c2621;
+  --color-plum: #7a3b47;
+  --color-plum-deep: #5e2b36;
+  --color-peach: #dfa894;
+  --color-blush: #e8ddd5;
+  --color-rosewood: #8e5a5f;
+  --color-sage: #7b875f;
+  --color-moss: #4f5b3b;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
+:root {
+  --nav-h: 64px;
+  --screen: calc(100svh - var(--nav-h));
+  --gutter: 1rem;
+
+  /* Height-aware type so whole sections fit short laptops */
+  --fs-display: clamp(2.75rem, min(6.4vw, 10.5svh), 7rem);
+  --fs-h2: clamp(2.1rem, min(4.2vw, 7.6svh), 4.75rem);
+  --fs-h3: clamp(1.6rem, min(2.4vw, 4.6svh), 2.6rem);
+  --fs-lead: clamp(1.125rem, min(1.35vw, 2.6svh), 1.45rem);
+}
+
+@media (min-width: 640px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gutter: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-h: 76px;
+    --gutter: 3rem;
+  }
+}
+
+html {
+  scroll-padding-top: var(--nav-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-peach);
+  color: var(--color-espresso);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-peach);
+}
+
+/* Section sizing: one screen, or two sections sharing one screen (desktop) */
+@media (min-width: 1024px) {
+  .screen {
+    min-height: var(--screen);
+  }
+  .half-screen {
+    min-height: calc(var(--screen) / 2);
+  }
+}
+
+.display,
+.h2,
+.h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+.display {
+  font-size: var(--fs-display);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.02;
+  letter-spacing: -0.005em;
+}
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.08;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+/* Hero: soft hand-made paper behind the copy */
+.hero-paper {
+  background-color: var(--color-cream);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(60% 50% at 18% 30%, rgb(255 255 255 / 0.7), transparent 70%),
+    radial-gradient(45% 40% at 10% 95%, rgb(234 228 219 / 0.9), transparent 70%),
+    radial-gradient(40% 45% at 40% 70%, rgb(232 221 213 / 0.6), transparent 70%);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Reveal: hidden only while JS motion is about to run; fails open */
+html.js:not([data-motion]) [data-reveal] {
+  visibility: hidden;
+}
+
+/* Native dialog */
+dialog::backdrop {
+  background: rgb(44 38 33 / 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
